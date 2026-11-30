@@ -26,7 +26,8 @@ public static class Ovningar
     public static int StorstAvTva(int a, int b)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int tal = a > b ? a : b;
+        return tal;
     }
 
     /// <summary>
@@ -41,7 +42,13 @@ public static class Ovningar
     public static bool ArJamnt(int tal)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        if (tal % 2 == 0)
+        {
+            return true;
+        }
+        {
+            return false;
+        }
     }
 
     /// <summary>
@@ -62,7 +69,34 @@ public static class Ovningar
     public static string Betyg(int poang)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        if (poang >= 90 && poang <= 100)
+        {
+            return "A";
+        }
+        else if (poang >= 80 && poang <= 89)
+        {
+            return "B";
+        }
+        else if (poang >= 70 && poang <= 79)
+        {
+            return "C";
+        }
+        else if (poang >= 60 && poang <= 69)
+        {
+            return "D";
+        }
+        else if (poang >= 50 && poang <= 59)
+        {
+            return "E";
+        }
+        else if (poang >= 0 && poang <= 49)
+        {
+            return "F";
+        }
+        else
+        {
+            return "Inget betyg";
+        }
     }
 
     // =====================================================================
@@ -79,7 +113,12 @@ public static class Ovningar
     public static int SummaUppTill(int n)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int summa = 0;
+        for (int i = 1; i <= n; i++)
+        {
+            summa += i;
+        }
+        return summa;
     }
 
     /// <summary>
@@ -93,7 +132,15 @@ public static class Ovningar
     public static int AntalJamnaUppTill(int n)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int antal = 0;
+        for (int i = 1; i <= n; i++)
+        {
+            if (i % 2 == 0)
+            {
+                antal++;
+            }
+        }
+        return antal;
     }
 
     /// <summary>
@@ -107,7 +154,12 @@ public static class Ovningar
     public static int[] Gangertabell(int tal)
     {
         // Skriv din kod här
-        throw new NotImplementedException();
+        int[] tabell = new int[10];
+        for (int i = 0; i <= tabell.Length; i++)
+        {
+            tabell[i] = tal * i+1;
+        }
+        return tabell;
     }
 
     // =====================================================================
