@@ -158,12 +158,12 @@ public static class Ovningar
     {
         // Skriv din kod här
         int[] tabell = new int[10];
-        for (int i = 0; i <= tabell.Length; i++)
+        for (int i = 0; i < tabell.Length; i++)
         {
-            tabell[i] = tal * i+1;
+            tabell[i] = tal * (i + 1);
         }
+
         return tabell;
-        throw new NotImplementedException();
     }
 
     // =====================================================================
