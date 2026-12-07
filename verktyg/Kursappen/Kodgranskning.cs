@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Dashboard;
+namespace Kursappen;
 
 public sealed record Kodtips(string Fil, int Rad, string Kod, string Problem, string Losning);
 
@@ -39,10 +39,10 @@ public static class Kodgranskning
         return !delar.Any(d => d.EndsWith(".Tests") || IntePaElevkod.Contains(d));
     }
 
-    public static List<Kodtips> Granska(string rot, string bygglogg)
+    /// <summary>Varningar från bygget (kodstilsregler och kompilatorn) i elevens filer.</summary>
+    public static List<(string Fil, int Rad, string Kod)> Varningar(string rot, string bygglogg)
     {
-        var hittade = new HashSet<(string Fil, int Rad, string Kod)>();
-
+        var lista = new List<(string, int, string)>();
         foreach (var rad in bygglogg.Split('\n'))
         {
             var traff = Varning.Match(rad.Trim());
@@ -53,10 +53,16 @@ public static class Kodgranskning
             var relativ = Path.GetRelativePath(rot, traff.Groups["fil"].Value).Replace('\\', '/');
             if (!relativ.StartsWith("..") && ArElevkod(relativ))
             {
-                hittade.Add((relativ, int.Parse(traff.Groups["rad"].Value), traff.Groups["kod"].Value));
+                lista.Add((relativ, int.Parse(traff.Groups["rad"].Value), traff.Groups["kod"].Value));
             }
         }
+        return lista.Distinct().ToList();
+    }
 
+    /// <summary>Kursens egna kontroller (STIL01–STIL04) av alla elevens filer.</summary>
+    public static List<(string Fil, int Rad, string Kod)> EgnaKontroller(string rot)
+    {
+        var lista = new List<(string, int, string)>();
         foreach (var fil in Directory.EnumerateFiles(rot, "*.cs", SearchOption.AllDirectories))
         {
             var relativ = Path.GetRelativePath(rot, fil).Replace('\\', '/');
@@ -65,40 +71,51 @@ public static class Kodgranskning
                 continue;
             }
             var bibliotek = ArBibliotek(fil);
-            var rader = File.ReadAllLines(fil);
+            string[] rader;
+            try
+            {
+                rader = File.ReadAllLines(fil);
+            }
+            catch (IOException)
+            {
+                continue; // filen sparas just nu
+            }
             for (int i = 0; i < rader.Length; i++)
             {
                 var kod = rader[i].Split("//")[0];
                 if (bibliotek && kod.Contains("Console.Write"))
                 {
-                    hittade.Add((relativ, i + 1, "STIL01"));
+                    lista.Add((relativ, i + 1, "STIL01"));
                 }
                 foreach (Match m in EnBokstav.Matches(kod))
                 {
                     if (m.Groups[1].Value is not ("i" or "j" or "k"))
                     {
-                        hittade.Add((relativ, i + 1, "STIL02"));
+                        lista.Add((relativ, i + 1, "STIL02"));
                     }
                 }
                 if (bibliotek && Bortkommenterad.IsMatch(rader[i]))
                 {
-                    hittade.Add((relativ, i + 1, "STIL03"));
+                    lista.Add((relativ, i + 1, "STIL03"));
                 }
                 if (rader[i].Length > 120)
                 {
-                    hittade.Add((relativ, i + 1, "STIL04"));
+                    lista.Add((relativ, i + 1, "STIL04"));
                 }
             }
         }
+        return lista.Distinct().ToList();
+    }
 
-        return hittade.OrderBy(h => h.Fil, StringComparer.Ordinal).ThenBy(h => h.Rad)
+    /// <summary>Gör om hittade tips till en sorterad lista med förklaringar.</summary>
+    public static List<Kodtips> Forklara(IEnumerable<(string Fil, int Rad, string Kod)> hittade) =>
+        hittade.Distinct().OrderBy(h => h.Fil, StringComparer.Ordinal).ThenBy(h => h.Rad)
             .Select(h =>
             {
                 var (problem, losning) = Forklaring.GetValueOrDefault(h.Kod, (h.Kod, "Se meddelandet i Visual Studio."));
                 return new Kodtips(h.Fil, h.Rad, h.Kod, problem, losning);
             })
             .ToList();
-    }
 
     private static bool ArBibliotek(string fil)
     {

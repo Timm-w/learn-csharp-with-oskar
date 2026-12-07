@@ -127,7 +127,7 @@ betyder *den här mappen*.
 
 | Jag vill… | Gör så här |
 |---|---|
-| Köra ett program | I terminalen: `dotnet run --project 01-grunder/Grunder.Provkor` |
+| Köra ett program | I terminalen: `dotnet run --project 01-grunder/Grunder.Provkor`, eller `dotnet run --project Main` för din egen kod |
 | Bygga | I terminalen: `dotnet build` |
 | Köra alla tester | Kolvikonen → ▶ högst upp. Eller i terminalen: `dotnet test` |
 | Debugga ett program | Öppna `Program.cs` i Provkör-projektet och tryck **F5**. Välj **C#** om VS Code frågar |
@@ -179,7 +179,7 @@ GitHub Actions rättar din kod.
 |---|---|
 | Solution Explorer är tom (Visual Studio) | Du har öppnat en mapp i stället för `.sln`-filen. **File → Open → Project/Solution** |
 | Inga färger eller förslag i koden (VS Code) | C# Dev Kit är inte installerat, eller så har du öppnat en enskild fil i stället för mappen |
-| ▶ ger fel om *class library* | Fel startprojekt. Högerklicka på Provkör-projektet → **Set as Startup Project** |
+| ▶ ger fel om *class library* | Fel startprojekt. Högerklicka på **Main** eller Provkör-projektet → **Set as Startup Project** |
 | Testerna syns inte i Test Explorer | Bygg först (**Ctrl+Shift+B**) |
 | Testerna står som *Not Run* | Läs **Output**-fönstret (välj **Tests**). Visa läraren |
 | `dotnet` känns inte igen | .NET SDK är inte installerat. Starta om terminalen efter installationen |

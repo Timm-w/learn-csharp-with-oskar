@@ -71,7 +71,8 @@ nästan alltid gröna på GitHub också.
         ├── 2. Installerar .NET
         ├── 3. Bygger allt och kör alla tester
         ├── 4. Gör en tabell med resultatet
-        └── 5. Granskar kodstilen och ger tips
+        ├── 5. Granskar kodstilen och ger tips
+        └── 6. Skriver hur många tester som är gröna (läraren ser det)
         │
         ▼
   ✅ eller ❌ visas vid din commit
@@ -88,7 +89,15 @@ Instruktionerna för stegen ligger i filen
    med alla tester, ✅ eller ❌, och en kommentar om vad som är fel.
 
 Du ser också en liten ✓ eller ✗ bredvid din senaste commit på forkens
-startsida.
+startsida. Klickar du på den ser du raden **progression**, t.ex.
+`23/35 01:5/5 02:4/4 …`: hur många tester som är gröna, totalt och per
+övning (`bygg` betyder att övningen inte går att kompilera).
+
+### Vad läraren ser
+Läraren ser **progression**-raden för din senaste push, alltså hur långt du
+har kommit i varje övning, och när du senast pushade. Läraren behöver inte
+ladda ner din kod för det. Därför är det bra att pusha ofta, även när allt
+inte är klart.
 
 ### Om körningen är röd
 Det betyder att **minst ett** test inte gick igenom. Det är helt normalt
@@ -101,28 +110,40 @@ någonstans. Då kan inga tester köras alls. Bygg i Visual Studio och kolla
 
 ---
 
-## Din dashboard (på din egen dator)
+## Kursappen: din dashboard (på din egen dator)
 
 Du kan se hur långt du har kommit utan att pusha och utan internet.
-Dubbelklicka på **`dashboard.cmd`** i repomappen, eller kör:
 
-```powershell
-dotnet run --project verktyg/Dashboard
-```
+**Installera den en gång:** dubbelklicka på **`installera.cmd`** i repomappen.
+Då får du ikonen **Kursappen** i Start-menyn och på skrivbordet. Starta den
+som vilket program som helst. (Vill du inte installera? Dubbelklicka på
+**`dashboard.cmd`** i stället.)
 
-Verktyget bygger all din kod, kör alla tester och öppnar sidan
-`min-dashboard/index.html` i webbläsaren. Där finns:
+Kursappen öppnar en sida i webbläsaren och ligger sedan och **vaktar din
+kod**. Varje gång du sparar en fil bygger den om och kör testerna för just
+den övningen, och sidan uppdateras av sig själv efter några sekunder. Du
+behöver aldrig ladda om. På sidan finns:
 
 - **Förloppsstaplar** för varje övning, och totalt
 - **Nästa steg**: det första testet som inte är grönt än, med en förklaring
-- **Utveckling**: en graf över hur många tester du hade gröna varje gång du körde dashboarden
+- **Byggfel**: om koden inte går att bygga syns det direkt på övningens kort
+- **Utveckling**: en graf över hur många tester du har haft gröna
 - **Kodtips**: samma tips som i GitHub Actions
 - **Alla tester**, övning för övning
 - **Uppslagsbok**: sök efter C#-ord, metoder, felmeddelanden, git- och dotnet-kommandon (tryck **/** för att söka)
+- **Exit ticket**: när läraren startar ett quiz i slutet av lektionen dyker det upp här
 
-Mappen `min-dashboard` finns bara på din dator. Den laddas inte upp till
-GitHub. Vill du bara visa senaste resultatet utan att köra testerna igen:
-`dotnet run --project verktyg/Dashboard -- --utan-test`
+Under **⚙ Inställningar** kan du skriva ditt namn, så att läraren ser vem du
+är. I klassrummet hittar Kursappen lärarens dator av sig själv. Om den inte
+gör det, skriv in adressen som läraren visar.
+
+Resultaten sparas i mappen `min-dashboard`, som bara finns på din dator. Den
+laddas inte upp till GitHub. Läraren ser bara hur många tester du har gröna
+och dina quizsvar, aldrig din kod.
+
+> **Läraren har uppdaterat Kursappen?** Då visas en lila rad längst ner på
+> sidan. Stäng appen (stäng det minimerade fönstret) och dubbelklicka på
+> `installera.cmd` igen. Avinstallera med `avinstallera.cmd`.
 
 Uppslagsboken finns också som en egen fil: öppna **`uppslagsbok.html`** i
 repomappen.
@@ -133,8 +154,8 @@ repomappen.
 
 Samtidigt som testerna körs granskas din kod mot kursens
 [kodstandard](kodstandard.md). Tipsen syns i sammanfattningen under
-**💡 Tips om kodstil**, som små notiser i koden på GitHub, och på din lokala
-dashboard. **Tipsen påverkar aldrig rättningen.**
+**💡 Tips om kodstil**, som små notiser i koden på GitHub, och i
+Kursappen. **Tipsen påverkar aldrig rättningen.**
 
 ---
 
@@ -148,13 +169,13 @@ dashboard. **Tipsen påverkar aldrig rättningen.**
 
 ---
 
-## Tester eller Provkör?
+## Kör programmet först, testerna sedan
 
-| | Provkör | Tester |
+| | ▶ Programmet (Provkör) | 🧪 Testerna |
 |---|---|---|
-| Vem väljer värdena? | Du | Läraren |
-| Svar | Skrivs ut, du bedömer själv | Rätt eller fel |
-| Bäst för | Att förstå och experimentera | Att kontrollera att allt är rätt |
+| Vem väljer värdena? | Exemplen i README, och du under *Prova själv* | Läraren |
+| Vad ser du? | *Ditt svar* bredvid vad det *ska bli* | Rätt eller fel |
+| Bäst för | Att se vad koden gör och förstå den | Att kontrollera alla fall, även kantfallen |
 
-Använd **båda**: provkör medan du jobbar och kör testerna när du tror att
-du är klar. Se [Testkör din kod själv](testkora.md).
+Kör **programmet** efter varje uppgift. Kör **testerna** när programmet visar `RÄTT`.
+Se [Testkör din kod själv](testkora.md).

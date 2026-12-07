@@ -4,7 +4,7 @@ Läs guiderna i ordning första gången (de fem första innan du börjar). Sedan
 både under övningarna och när du arbetar på egen hand.
 
 > 🔎 **Snabbt uppslag:** öppna [`uppslagsbok.html`](../uppslagsbok.html) i repomappen (eller fliken
-> *Uppslagsbok* på din dashboard) och sök på C#-ord, metoder, felmeddelanden och kommandon.
+> *Uppslagsbok* i Kursappen) och sök på C#-ord, metoder, felmeddelanden och kommandon.
 
 ## Börja här
 

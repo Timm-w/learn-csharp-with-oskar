@@ -3,7 +3,7 @@
 Här hamnar ett kvitto för varje scenario i Konfliktlabbet som du har löst.
 Kvittona skapas automatiskt när `kontrollera` går igenom.
 
-**Committa och pusha kvittona**, så syns de i autorättningen och på din dashboard:
+**Committa och pusha kvittona**, så syns de i autorättningen och i Kursappen:
 
 ```powershell
 git add 05-konflikter/kvitton

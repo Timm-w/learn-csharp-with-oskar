@@ -74,7 +74,7 @@ Instruktionerna finns i [README-filen i repots rot](../README.md#kom-igång-gör
    └──────┬───────┘
           ▼
    ┌──────────────┐
-   │ 3. Provkör   │  med egna värden (▶ i Provkör-projektet)
+   │ 3. Kör       │  programmet (▶ i Provkör-projektet). Visar raden RÄTT?
    └──────┬───────┘
           ▼
    ┌──────────────┐        nej
@@ -90,21 +90,37 @@ Instruktionerna finns i [README-filen i repots rot](../README.md#kom-igång-gör
    │ 6. Commit    │  spara en version med ett tydligt meddelande
    └──────┬───────┘
           ▼
+   ┌──────────────┐
+   │ 7. Push      │  skicka upp till din fork. Nu ser läraren det
+   └──────┬───────┘
+          ▼
       nästa uppgift
 ```
 
-Du behöver inte pusha efter varje uppgift, men **committa** gärna ofta.
-Varje commit är en sparpunkt som du kan gå tillbaka till.
+**Pusha efter varje uppgift som blir grön.** Läraren ser bara det du har
+pushat, inte det som är grönt i Kursappen eller i Visual Studio. Varje push
+startar också rättningen på GitHub och är en säkerhetskopia av ditt arbete.
+Kursappen visar en gul ruta när du har något som inte är pushat:
 
-### I slutet av lektionen
 ```powershell
 git add .
-git commit -m "Uppgift 1–4 i övning 01"
+git commit -m "Löste uppgift 3 i övning 01"
+git push
+```
+
+Vill du prova din kod med egna värden? Kör **[Main](../Main/README.md)**.
+Där kan du anropa dina metoder från alla övningar.
+
+### I slutet av lektionen
+Kolla att Kursappen visar **Allt är pushat**. Annars:
+```powershell
+git add .
+git commit -m "Uppgift 4 i övning 01"
 git push
 ```
 Gå sedan till din fork på GitHub och öppna fliken **Actions** för att se
-rättningen. Du kan också när som helst dubbelklicka på **`dashboard.cmd`**
-för att se din progression på din egen dator, även utan internet.
+rättningen. På din egen dator ser du progressionen i **Kursappen** (ikonen
+i Start-menyn), även utan internet. Den uppdateras av sig själv när du sparar.
 
 > **Pusha alltid innan du går.** Det du inte har pushat finns bara på
 > datorn. Läraren kan inte se det, och det rättas inte.
@@ -116,9 +132,9 @@ för att se din progression på din egen dator, även utan internet.
 | Gör | Gör inte |
 |---|---|
 | ✅ Skriv kod i filerna som README:n anger | ❌ Ändra i testfilerna (`*.Tests`) |
-| ✅ Ändra fritt i Provkör-projekten | ❌ Ändra i lärarens filer, som `README.md` och `.github` |
+| ✅ Ändra fritt i Provkör-projekten och i **Main** | ❌ Ändra i lärarens filer, som `README.md` och `.github` |
 | ✅ Committa ofta, med tydliga meddelanden | ❌ Klicka på **Discard commits** på GitHub |
-| ✅ Pusha i slutet av varje lektion | ❌ Klona lärarens repo i stället för din fork |
+| ✅ Pusha efter varje uppgift som blir grön | ❌ Klona lärarens repo i stället för din fork |
 | ✅ Hämta lärarens uppdateringar när det finns några | ❌ Skapa en ny fork om något strular. Fråga i stället |
 
 Att du bara ändrar i **dina** filer gör att lärarens uppdateringar alltid
@@ -132,12 +148,13 @@ kan hämtas utan konflikter.
 |---|---|
 | …veta vad jag ska göra i en övning | `README.md` i övningens mapp |
 | …skriva min kod | Filen som README:n pekar på, t.ex. `Grunder/Grunder.cs` |
-| …prova min kod med egna värden | Övningens `Provkor`-projekt |
+| …se vad min kod gör | **Kör programmet**: övningens `Provkor`-projekt (▶). Gör det före testerna |
+| …prova min kod med egna värden | *Prova själv* längst ner i `Program.cs` i `Provkor`-projektet |
 | …se om mina tester är gröna | **Test Explorer** i Visual Studio |
-| …se hur långt jag har kommit | Dubbelklicka på **`dashboard.cmd`** (fungerar offline) |
-| …slå upp ett C#-ord, ett kommando eller ett felmeddelande | **`uppslagsbok.html`**, eller fliken Uppslagsbok på dashboarden |
+| …se hur långt jag har kommit | Öppna **Kursappen** från Start-menyn (fungerar offline, uppdateras när du sparar) |
+| …slå upp ett C#-ord, ett kommando eller ett felmeddelande | **`uppslagsbok.html`**, eller fliken Uppslagsbok i Kursappen |
 | …se min rättning i detalj | Fliken **Actions** i min fork på GitHub |
-| …få tips om min kodstil | Vågstrecken i editorn, och dashboarden. Se [Kodstandard](kodstandard.md) |
+| …få tips om min kodstil | Vågstrecken i editorn, och fliken Kodtips i Kursappen. Se [Kodstandard](kodstandard.md) |
 | …hitta rätt i Visual Studio eller VS Code | [Visual Studio och VS Code](visual-studio-och-vscode.md) |
 | …förstå något bättre | [guider/](README.md) |
 
@@ -150,7 +167,7 @@ kan hämtas utan konflikter.
 | Koden går inte att bygga (röda krumelurer) | Läs felmeddelandet i **Error List**. Se [Så fungerar C#](sa-fungerar-csharp.md#tre-sorters-fel) |
 | Ett test är rött | Läs *Expected* och *Actual*. Se [Testkör din kod själv](testkora.md#läsa-ett-testfel) |
 | ▶ Start ger fel om *class library* | Fel startprojekt. Se [Filstrukturen](filstruktur.md#körbart-program-eller-bibliotek) |
-| `git push` ger `403` | Du har klonat lärarens repo. Kör `git remote -v` och visa läraren |
+| `git push` ger `403`, eller Kursappen visar en röd ruta | Du har klonat lärarens repo i stället för din fork. Följ raden om `403` under [Om något strular](../README.md#om-något-strular) i README |
 | `CONFLICT` när du hämtar | Räck upp handen |
 | Du har fastnat i över 10 minuter | Fråga en klasskamrat eller läraren |
 

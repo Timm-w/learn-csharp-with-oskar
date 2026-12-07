@@ -1,5 +1,7 @@
 @echo off
-rem Bygger och testar din kod och visar din progression (fungerar utan internet).
+rem Startar Kursappen utan att installera den (fungerar utan internet).
+rem Vill du ha en ikon i Start-menyn? Dubbelklicka pa installera.cmd i stallet.
+chcp 65001 >nul
 cd /d "%~dp0"
-dotnet run --project verktyg\Dashboard -- %*
+dotnet run --project verktyg\Kursappen -- %*
 pause

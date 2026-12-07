@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace Dashboard;
+namespace Kursappen;
 
 public sealed record Test(string Namn, string Nr, bool Ok, string Meddelande);
 
@@ -31,20 +31,32 @@ public static class Testresultat
 
         foreach (var fil in Directory.EnumerateFiles(mapp, "*.trx", SearchOption.AllDirectories))
         {
-            foreach (var resultat in XDocument.Load(fil).Descendants().Where(e => e.Name.LocalName == "UnitTestResult"))
-            {
-                var namn = resultat.Attribute("testName")?.Value ?? "?";
-                var meddelande = resultat.Descendants().FirstOrDefault(e => e.Name.LocalName == "Message")?.Value ?? "";
-                var forsta = meddelande.Trim().Split('\n')[0].Trim();
-                if (forsta.Contains("NotImplementedException"))
-                {
-                    forsta = "Inte påbörjad ännu.";
-                }
-                var nr = namn.Length >= 2 && char.IsDigit(namn[0]) && char.IsDigit(namn[1]) ? namn[..2] : "??";
-                tester.Add(new Test(namn, nr, resultat.Attribute("outcome")?.Value == "Passed", forsta));
-            }
+            tester.AddRange(LasFil(fil));
         }
+        return Sortera(tester);
+    }
 
+    /// <summary>Läser en enda TRX-fil.</summary>
+    public static List<Test> LasFil(string fil)
+    {
+        var tester = new List<Test>();
+        foreach (var resultat in XDocument.Load(fil).Descendants().Where(e => e.Name.LocalName == "UnitTestResult"))
+        {
+            var namn = resultat.Attribute("testName")?.Value ?? "?";
+            var meddelande = resultat.Descendants().FirstOrDefault(e => e.Name.LocalName == "Message")?.Value ?? "";
+            var forsta = meddelande.Trim().Split('\n')[0].Trim();
+            if (forsta.Contains("NotImplementedException"))
+            {
+                forsta = "Inte påbörjad ännu.";
+            }
+            var nr = namn.Length >= 2 && char.IsDigit(namn[0]) && char.IsDigit(namn[1]) ? namn[..2] : "??";
+            tester.Add(new Test(namn, nr, resultat.Attribute("outcome")?.Value == "Passed", forsta));
+        }
+        return tester;
+    }
+
+    public static List<Test> Sortera(IEnumerable<Test> tester)
+    {
         return tester.OrderBy(t => Ordning(t.Namn).Nr)
             .ThenBy(t => Ordning(t.Namn).Del)
             .ThenBy(t => Ordning(t.Namn).Tal)

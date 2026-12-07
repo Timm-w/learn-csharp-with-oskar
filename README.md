@@ -3,25 +3,146 @@
 Övningar i C# som rättas automatiskt. Du skriver koden, pushar till GitHub
 och får direkt veta vilka tester som är godkända.
 
-## Börja här
+## 🚀 Kom igång – steg för steg
 
-> 📊 **Din dashboard:** dubbelklicka på **`dashboard.cmd`** i repomappen (eller kör
-> `dotnet run --project verktyg/Dashboard`). Den bygger och testar din kod och öppnar en
-> sida som visar hur långt du har kommit, vad du ska göra härnäst, tips om din kod och en
-> **uppslagsbok** med sökfunktion. Allt finns på din dator och fungerar utan internet.
+Gör stegen **i ordning**, en gång. Det tar ungefär 20 minuter. Bocka av
+efter hand. Fastnar du, se [Om något strular](#om-något-strular) längst ner
+i det här avsnittet.
 
-1. **Läs [Så jobbar du i kursen](guider/sa-jobbar-du.md).** Den förklarar
-   hur allt hänger ihop och vad du gör varje lektion.
-2. **Gör [Kom igång](#kom-igång-görs-en-gång)** längre ner på den här sidan (en gång).
-3. **Börja med övning 01.**
+### Steg 0: Det här behöver du
 
-Så här ser varje lektion ut:
+| Program | Hämta här | Kontrollera i PowerShell |
+|---|---|---|
+| Ett **GitHub-konto** | github.com → *Sign up* | – |
+| **Git** | git-scm.com/downloads | `git --version` |
+| **.NET 10 SDK** | dotnet.microsoft.com/download | `dotnet --version` ska börja med `10.` |
+| **Visual Studio 2026 Community** (kryssa i *.NET desktop development*) eller **VS Code** med tillägget *C# Dev Kit* | visualstudio.microsoft.com | – |
+
+Öppna **PowerShell**: tryck på Windows-tangenten, skriv `powershell` och tryck Enter.
+
+### Steg 1: Forka repot
+Klicka på **Fork** uppe till höger på den här sidan och sedan på **Create fork**.
+Nu har du en egen kopia. Kontrollera att det står **ditt-namn / learn-csharp-with-oskar** överst.
+
+### Steg 2: Slå på autorättningen
+I **din fork**: gå till fliken **Actions** och klicka på den gröna knappen
+**I understand my workflows, go ahead and enable them**.
+*(Hoppar du över det här rättas ingenting när du pushar.)*
+
+### Steg 3: Klona din fork till datorn
+
+> ⚠ **Klona din fork, inte lärarens repo.** Adressen ska innehålla **ditt** GitHub-namn,
+> inte `OskarRayFrayssinet`. Klonar du lärarens repo går det inte att pusha, och
+> läraren ser inte hur långt du har kommit.
+
+Byt `DITT-NAMN` mot **ditt eget** GitHub-namn:
+```powershell
+mkdir C:\github-repos
+cd C:\github-repos
+git clone https://github.com/DITT-NAMN/learn-csharp-with-oskar.git
+cd learn-csharp-with-oskar
+```
+
+### Steg 4: Koppla till lärarens repo
+Då kan du hämta nya övningar när läraren lägger ut dem:
+```powershell
+git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git
+git remote -v
+```
+Kontrollera att `origin` har **ditt** namn och `upstream` har lärarens:
+```
+origin    https://github.com/DITT-NAMN/learn-csharp-with-oskar.git (fetch)
+origin    https://github.com/DITT-NAMN/learn-csharp-with-oskar.git (push)
+upstream  https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git (fetch)
+upstream  https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git (push)
+```
+Står det `OskarRayFrayssinet` på raderna med `origin`? Då har du klonat lärarens repo.
+Se [Om något strular](#om-något-strular). Kursappen varnar också med en röd ruta.
+
+### Steg 5: Tala om vem du är för git
+Använd samma e-post som på GitHub:
+```powershell
+git config --global user.name "Förnamn Efternamn"
+git config --global user.email "din-epost@exempel.se"
+```
+
+### Steg 6: Installera Kursappen
+Dubbelklicka på **`installera.cmd`** i repomappen (eller skriv `.\installera.cmd`
+i PowerShell). Då får du programmet **Kursappen** i Start-menyn och på skrivbordet.
+
+Kursappen visar hur långt du har kommit och **uppdateras av sig själv när du
+sparar**. Den har också en uppslagsbok och tar emot lärarens exit tickets. Låt
+den vara igång under lektionen.
+
+### Steg 7: Öppna övningarna
+```powershell
+start learn-csharp-with-oskar.sln
+```
+Visual Studio öppnas med alla övningar. *(VS Code: skriv `code .` i stället.)*
+
+### Steg 8: Sätt igång
+1. Läs **[Så jobbar du i kursen](guider/sa-jobbar-du.md)**. Den förklarar hur allt hänger ihop.
+2. Öppna **[övning 01](01-grunder)** och börja med uppgift 1.
+3. **Kör programmet** för övning 01 innan du skriver någon kod: högerklicka på
+   `Grunder.Provkor` → **Set as Startup Project** → **▶ Start**. Du ska se en lista
+   där varje rad slutar med *(inte gjord än)*. Det betyder att allt fungerar.
+4. Vill du prova egen kod eller anropa dina metoder med egna värden? Använd
+   **[Main](Main)**, se [nedan](#main--kör-din-egen-kod).
+
+✅ **Du är klar med uppstarten när:** Kursappen visar ditt namn och övningarna,
+och Visual Studio visar projekten i Solution Explorer.
+
+### Om något strular
+
+| Problem | Lösning |
+|---|---|
+| `git` eller `dotnet` känns inte igen | Installera programmet (steg 0) och **starta om PowerShell** |
+| `git push` ger `403` eller *Permission … denied*, eller Kursappen visar en röd ruta om lärarens repo | Du har klonat lärarens repo i stället för din fork. Ditt arbete finns kvar. Koppla om (byt `DITT-NAMN`):<br>`git remote set-url origin https://github.com/DITT-NAMN/learn-csharp-with-oskar.git`<br>`git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git`<br>`git push -u origin main`<br>Har du ingen fork än: klicka **Fork** på lärarens repo först |
+| `git push` nämner `workflow` och `scope` | Logga in på GitHub igen: `cmdkey /delete:git:https://github.com` och sedan `git push`. Välj inloggning i webbläsaren |
+| Testerna står som *Not Run* i Visual Studio | Windows-skyddet *Smart App Control* stoppar testerna. Visa läraren |
+| ▶ ger felet *class library cannot be started* | Högerklicka på **Main** eller ett `Provkor`-projekt → **Set as Startup Project** |
+| Kursappen hittar inte lärarpanelen | Klicka på lärarstatusen i Kursappen och skriv in adressen som läraren visar |
+| Annat | Läs [Så jobbar du i kursen](guider/sa-jobbar-du.md#när-något-går-fel), fråga en kompis, räck upp handen |
+
+---
+
+## Varje lektion
 
 ```
- Hämta nytt  →  Läs  →  Skriv kod  →  Provkör  →  Testa  →  Dashboard  →  Commit  →  Push
- från läraren   uppgift              (▶)        (Test     (framsteg     (spara)    (skicka,
-                + guide                          Explorer)  och tips)               rättning)
+ Starta       Hämta nytt  →  ┌─▶ Läs  →  Skriv kod  →  KÖR PROGRAMMET  →  Testa  →  Commit + PUSH ─┐
+ Kursappen    från läraren   │   uppgift              (▶, ska visa     (Kursappen  (efter VARJE    │
+                             │                         RÄTT)            visar live)  uppgift)       │
+                             └──────────────────────────── nästa uppgift ◀──────────────────────────┘
 ```
+
+```powershell
+cd C:\github-repos\learn-csharp-with-oskar
+git pull --no-rebase --no-edit upstream main    # 1. hämta nytt från läraren
+start learn-csharp-with-oskar.sln               # 2. öppna övningarna
+# ... jobba med EN uppgift, Kursappen visar dina resultat medan du sparar ...
+git add .                                       # 3. välj alla ändringar
+git commit -m "Löste uppgift 3"                 # 4. spara en version
+git push                                        # 5. skicka in, rättningen startar
+# ... och så igen för nästa uppgift
+```
+
+> **📤 Pusha efter varje uppgift som blir grön, inte bara i slutet av lektionen.**
+> Läraren ser bara det du har pushat. Gröna tester i Kursappen eller Visual Studio
+> syns inte för läraren förrän du pushar. Pushen är också en säkerhetskopia om datorn
+> krånglar. Kursappen visar en gul ruta när du har något som inte är pushat, och den
+> blir röd efter 20 minuter.
+
+## Main – kör din egen kod
+
+Projektet **[Main](Main)** är din lekplats. Där kan du skriva vilken kod du vill och
+**anropa dina metoder från övningarna**, till exempel `Ovningar.StorstAvTva(3, 8)`.
+Main rättas inte.
+
+- **Kör:** högerklicka på **Main** → **Set as Startup Project** → **▶ Start**, eller
+  `dotnet run --project Main`.
+- **`Main/Program.cs`** är där programmet börjar. Där finns exempel på hur man anropar
+  en metod i en **annan fil** (`MinaMetoder.cs`) och i ett **annat projekt** (`using Grunder;`).
+- Läs mer i [Main/README.md](Main/README.md).
 
 ## Användbara kommandon
 
@@ -29,17 +150,13 @@ Kör kommandona i PowerShell i repots rotmapp
 (`cd C:\github-repos\learn-csharp-with-oskar`). Behöver du slå upp
 något annat, använd **[Uppslagsboken](uppslagsbok.html)**.
 
-### Varje lektion
-```powershell
-git fetch upstream                              # finns det något nytt från läraren?
-git log --oneline HEAD..upstream/main           # vad är nytt? (tomt = inget)
-git pull --no-rebase --no-edit upstream main    # hämta det nya
-start learn-csharp-with-oskar.sln               # öppna i Visual Studio  (VS Code: code .)
-git add .                                       # välj alla ändringar
-git commit -m "Löste uppgift 3"                 # spara en version
-git push                                        # skicka till din fork, rättningen startar
-.\dashboard.cmd                                 # visa din progression (fungerar offline)
-```
+### Kursappen
+| Kommando | Gör |
+|---|---|
+| Ikonen **Kursappen** | Starta din dashboard (efter `installera.cmd`) |
+| `.\dashboard.cmd` | Starta Kursappen utan att installera den |
+| `.\installera.cmd` | Installera, eller uppdatera efter att du har hämtat nytt från läraren |
+| `.\avinstallera.cmd` | Ta bort Kursappen (din kod påverkas inte) |
 
 ### Git
 | Kommando | Gör |
@@ -58,7 +175,8 @@ git push                                        # skicka till din fork, rättnin
 | `dotnet build` | Bygg allt och visa fel |
 | `dotnet test` | Kör alla tester |
 | `dotnet test --filter "DisplayName~01 ·"` | Kör bara testerna för övning 01 |
-| `dotnet run --project 04-traning/Traning.Provkor` | Kör ett Provkör-program |
+| `dotnet run --project 04-traning/Traning.Provkor` | **Kör programmet** för en övning (här 04). Gör det före testerna |
+| `dotnet run --project Main` | Kör **Main**, din egen kod |
 | `dotnet format 01-grunder/Grunder` | Rätta formatering och kodstil automatiskt |
 
 ### Labbarna
@@ -112,62 +230,52 @@ Alla guider finns i **[guider/](guider/README.md)**. Läs de fem första innan d
 | [Versionering](guider/versionering.md) | MAJOR.MINOR.PATCH, ändringslogg och taggar |
 | [Ändra och ångra historik](guider/andra-historik.md) | amend, revert, rebase -i, cherry-pick, bisect, reflog |
 
----
-
-## Kom igång (görs en gång)
-
-### 1. Forka repot
-Klicka på **Fork** uppe till höger och sedan på **Create fork**.
-Kontrollera att det står **ditt-namn / learn-csharp-with-oskar** överst.
-
-### 2. Slå på autorättningen
-GitHub stänger av automatiska körningar i nya forkar.
-
-1. Gå till fliken **Actions** i **din fork**.
-2. Klicka på den gröna knappen **I understand my workflows, go ahead and enable them**.
-
-Gör du inte det här steget händer ingenting när du pushar.
-
-### 3. Klona din fork
-Byt `DITT-NAMN` mot **ditt eget** GitHub-namn. Klona din fork, inte lärarens repo,
-annars går det inte att pusha.
-```bash
-git clone https://github.com/DITT-NAMN/learn-csharp-with-oskar.git
-cd learn-csharp-with-oskar
-start learn-csharp-with-oskar.sln
-```
-Den sista raden öppnar övningarna i Visual Studio. Använder du VS Code, skriv `code .` i stället.
-Se [Visual Studio och VS Code](guider/visual-studio-och-vscode.md).
-
-### 4. Koppla till lärarens repo
-Då kan du hämta nya övningar när de kommer:
-```bash
-git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git
-```
-
----
-
 ## Så jobbar du med en övning
 
 1. Öppna övningens mapp och läs dess README.
-2. Skriv din kod i den fil som README:n anger. **Ändra inte i testfilerna.**
-   **Provkör** med egna värden: högerklicka på övningens `Provkor`-projekt,
-   välj **Set as Startup Project** och tryck ▶. Läs mer i
-   [Testkör din kod själv](guider/testkora.md).
-   Kör sedan testerna med **Test → Run All Tests**.
-3. Spara, committa och pusha:
+2. **Skriv din kod** i den fil som README:n anger. **Ändra inte i testfilerna.**
+3. **Kör programmet.** Högerklicka på övningens `Provkor`-projekt → **Set as Startup Project** → **▶ Start**
+   (eller `dotnet run --project 01-grunder/Grunder.Provkor`). Programmet kör din kod och visar
+   *ditt svar* bredvid vad det *ska bli*. Raden för uppgiften ska visa `RÄTT`.
+4. **Kör testerna** först när programmet visar `RÄTT`: **Test → Run All Tests**.
+   Testerna provar fler värden än programmet, till exempel 0 och tomma listor.
+5. Spara, committa och pusha:
    ```bash
    git add .
    git commit -m "Löste uppgift 1"
    git push
    ```
-4. Gå till fliken **Actions** i din fork och klicka på den senaste körningen.
+6. Gå till fliken **Actions** i din fork och klicka på den senaste körningen.
    Där ser du en tabell med alla tester:
    - ✅ = godkänt
    - ❌ = inte godkänt än
 
    På forkens startsida syns resultatet också som en grön bock ✓ eller ett rött kryss ✗
    bredvid din senaste commit.
+
+### Varför köra programmet, och inte bara testerna?
+
+| | ▶ Kör programmet | 🧪 Kör testerna |
+|---|---|---|
+| Vad händer? | Din kod körs på riktigt, och du **ser** vad den gör | Testerna kör din kod i bakgrunden och svarar rätt eller fel |
+| Vad ser du? | *Ditt svar* bredvid vad det *ska bli*, rad för rad | Grönt eller rött |
+| Vem väljer värdena? | Du (ändra under *Prova själv*) | Läraren |
+| När? | **Först**, efter varje uppgift | **Sedan**, när programmet visar `RÄTT` |
+
+Ett riktigt program är det man bygger. Testerna finns för att kontrollera det.
+Kör du bara testerna lär du dig gissa tills det blir grönt, i stället för att
+förstå vad koden gör. **Kursappen visar när du senast körde programmet för varje övning.**
+
+### Vad gör att ett program kan köras?
+
+Bara ett **program** kan startas med ▶. I varje övning är det `Provkor`-projektet:
+
+- Projektfilen (`.csproj`) har raden `<OutputType>Exe</OutputType>`.
+- Det har en **startpunkt**: filen `Program.cs`. Där börjar datorn, på första kodraden, och kör rad för rad nedåt.
+
+Projektet där du skriver dina lösningar är ett **klassbibliotek**. Det har ingen startpunkt
+och kan inte köras själv. Programmet *anropar* metoderna i det. Läs mer i
+[guiden om filstrukturen](guider/filstruktur.md).
 
 Du kan pusha hur många gånger du vill. Varje push rättas på nytt.
 
@@ -227,3 +335,13 @@ git push
 ```
 
 Står det `CONFLICT`: räck upp handen.
+
+**Konflikt i en `Program.cs` i ett `Provkor`-projekt?** Det händer om du har ändrat i
+programmet och läraren har uppdaterat det. Ta lärarens nya version (dina lösningar i
+klassbiblioteket påverkas inte), till exempel för övning 01:
+```bash
+git checkout --theirs 01-grunder/Grunder.Provkor/Program.cs
+git add .
+git commit --no-edit
+git push
+```
