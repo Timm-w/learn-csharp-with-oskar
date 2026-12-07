@@ -19,6 +19,9 @@ public sealed class Pushbevakare(string? rot)
     /// <summary>När eleven började ha opushat arbete (sedan Kursappen startade). Null när allt är pushat.</summary>
     private DateTime? opushatSedan;
 
+    /// <summary>När Kursappen senast frågade lärarens repo om det finns något nytt.</summary>
+    private DateTime fragatLararen = DateTime.MinValue;
+
     public Pushstatus Status()
     {
         lock (las)
@@ -74,6 +77,14 @@ public sealed class Pushbevakare(string? rot)
             opushatSedan = start;
         }
 
+        // Har läraren lagt ut något nytt? Fråga GitHub var tionde minut, i bakgrunden.
+        if (DateTime.Now - fragatLararen > TimeSpan.FromMinutes(10))
+        {
+            fragatLararen = DateTime.Now;
+            _ = Task.Run(() => Git("fetch upstream --quiet"));
+        }
+        int.TryParse(Git("rev-list --count HEAD..upstream/main"), out var nytt);
+
         var minuter = opushatSedan == null ? 0 : (int)(DateTime.Now - opushatSedan.Value).TotalMinutes;
         return new Pushstatus
         {
@@ -83,6 +94,7 @@ public sealed class Pushbevakare(string? rot)
             EjPushade = ejPushade,
             SenastePush = SenastePush(gren),
             MinuterOpushat = minuter,
+            NyttFranLararen = nytt,
             Niva = andrade.Count == 0 && ejPushade == 0 ? "ok" : minuter >= VarnaEfterMinuter ? "varning" : "info",
         };
     }
@@ -148,6 +160,9 @@ public sealed class Pushstatus
     public int EjPushade { get; init; }
     public string? SenastePush { get; init; }
     public int MinuterOpushat { get; init; }
+
+    /// <summary>Antal commits i lärarens repo som eleven inte har hämtat än.</summary>
+    public int NyttFranLararen { get; init; }
 
     /// <summary>"ok" = allt är pushat, "info" = något är inte pushat, "varning" = inte pushat på länge.</summary>
     public string Niva { get; init; } = "ok";

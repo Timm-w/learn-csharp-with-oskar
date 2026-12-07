@@ -91,6 +91,12 @@ app.MapGet("/api/version", () => Results.Json(new
     nyVersion = File.Exists(versionsfil) && File.ReadAllText(versionsfil).Trim() != Kallversion(rot),
 }));
 
+app.MapPost("/api/kor/{nr}", (string nr) =>
+{
+    korare.KorOvning(nr);
+    return Results.Ok();
+});
+
 app.MapPost("/api/kor", () =>
 {
     korare.KorAlla();

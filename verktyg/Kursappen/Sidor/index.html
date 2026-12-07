@@ -125,10 +125,12 @@
   .pushruta { display: none; margin: 16px 0 14px; padding: 14px 18px; border-radius: 10px; border: 1px solid var(--linje);
               border-left: 5px solid var(--varn); background: var(--varn-ljus); }
   .pushruta.varning { border-left-color: var(--fel); background: var(--fel-ljus); }
+  .pushruta.nytt { border-left-color: var(--accent); background: var(--accent-ljus); }
   .pushruta .rubrik { font-weight: 700; }
   .pushruta pre { background: var(--kort); border: 1px solid var(--linje); border-radius: 8px; padding: 8px 12px; margin: 8px 0 4px; overflow-x: auto; }
   .pushruta .liten { font-size: 13px; color: var(--svag); }
   .piller.varn .prick { background: var(--varn); }
+  .knapp.liten { padding: 3px 10px; font-size: 13px; margin-left: 6px; }
   .nyversion { position: fixed; inset: auto 0 0 0; background: #6d28d9; color: #fff; text-align: center; padding: 10px; display: none; }
   .borta { position: fixed; inset: auto 0 0 0; background: var(--fel); color: #fff; text-align: center; padding: 10px; display: none; }
   dialog { border: 1px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--text);
@@ -173,6 +175,7 @@
 </header>
 
 <main class="inre">
+  <div class="pushruta" id="nyttruta" role="status"></div>
   <div class="pushruta" id="pushruta" role="status"></div>
   <section id="flik-oversikt"><div class="kort tomt">Bygger och testar din kod första gången. Det kan ta en minut…</div></section>
   <section id="flik-tester" hidden></section>
@@ -316,9 +319,19 @@ function ritaStatus(d) {
   html += d.nasta
     ? `<div class="kort nasta"><div class="rubrik">Nästa steg</div><div class="test">${esc(d.nasta.namn)}</div>
        <div class="medd">${esc(d.nasta.meddelande)}</div>${korForst}</div>`
-    : `<div class="kort nasta"><div class="rubrik">Nästa steg</div><div class="test">🎉 Alla tester är gröna! Fantastiskt jobbat.</div></div>`;
+    : d.totalt
+      ? `<div class="kort nasta"><div class="rubrik">Nästa steg</div><div class="test">🎉 Alla tester är gröna! Fantastiskt jobbat.</div></div>`
+      : `<div class="kort nasta"><div class="rubrik">Nästa steg</div><div class="test">Öppna övningen du jobbar med och spara en fil, så körs testerna för den.</div></div>`;
   html += `<h2>Övningar</h2><div class="rutnat">`;
   for (const o of d.ovningar) {
+    if (!o.kord) {
+      // Testerna för övningen har inte körts. De körs av sig själva när eleven sparar en fil i övningen.
+      html += `<div class="kort ovning"><div class="rad"><span class="nr">${esc(o.nr)}</span>
+        <span class="namn">${esc(o.namn)}</span><span class="antal">–</span></div>
+        <div class="korning">Testerna körs när du sparar en fil i övningen.
+          <button class="knapp sekundar liten" data-kor="${esc(o.nr)}">Kör testerna nu</button></div></div>`;
+      continue;
+    }
     const p = procent(o.godkanda, o.totalt), klar = o.totalt && o.godkanda === o.totalt;
     const fore = forra[o.nr];
     const blink = fore === undefined ? "" : o.godkanda > fore ? "blink" : o.godkanda < fore ? "blink-fel" : "";
@@ -337,7 +350,7 @@ function ritaStatus(d) {
   $("flik-oversikt").innerHTML = html;
 
   let tester = `<label class="filter"><input type="checkbox" id="baraRoda"> Visa bara tester som inte är gröna</label>`;
-  for (const o of d.ovningar) {
+  for (const o of d.ovningar.filter((x) => x.kord)) {
     const lista = d.tester.filter((t) => t.nr === o.nr);
     tester += `<details class="kort grupp" ${o.godkanda < o.totalt ? "open" : ""}><summary>${esc(o.nr)} ${esc(o.namn)}
       <span class="antal">${o.godkanda}/${o.totalt}</span></summary><table><tbody>`;
@@ -528,6 +541,11 @@ git push -u origin main</pre>
 }
 setInterval(kollaGit, 20000);
 
+document.addEventListener("click", (e) => {
+  const nr = e.target.dataset?.kor;
+  if (nr) { e.target.disabled = true; e.target.textContent = "Kör…"; fetch(`/api/kor/${encodeURIComponent(nr)}`, { method: "POST" }); }
+});
+
 // Påminn eleven att pusha. Läraren och autorättningen ser bara det som är pushat.
 let gitLage = null;
 let godkandaVidPush = null;   // antal gröna tester när allt senast var pushat (eller när appen startade)
@@ -535,8 +553,14 @@ async function kollaPush() {
   let p;
   try { p = await (await fetch("/api/push")).json(); } catch { return; }
   if (godkandaVidPush == null && godkandaNu != null) godkandaVidPush = godkandaNu;
-  const ruta = $("pushruta"), piller = $("pushpiller");
-  if (!p.kanKolla || gitLage?.originFel) { ruta.style.display = "none"; piller.hidden = true; return; }
+  const ruta = $("pushruta"), piller = $("pushpiller"), nytt = $("nyttruta");
+  if (!p.kanKolla || gitLage?.originFel) { ruta.style.display = "none"; nytt.style.display = "none"; piller.hidden = true; return; }
+  nytt.className = "pushruta nytt";
+  nytt.innerHTML = `<div class="rubrik">📥 Läraren har lagt ut något nytt.</div>
+    <div>Hämta det med <b>hamta-nytt.cmd</b>: dubbelklicka på filen i repomappen, eller kör i PowerShell:</div>
+    <pre>cd C:\\github-repos\\learn-csharp-with-oskar\n.\\hamta-nytt.cmd</pre>
+    <div class="liten">Skriptet sparar ditt arbete, hämtar det nya, löser eventuella konflikter och pushar. Din kod finns kvar.</div>`;
+  nytt.style.display = p.nyttFranLararen > 0 ? "block" : "none";
   piller.hidden = false;
   if (p.niva === "ok") {
     godkandaVidPush = godkandaNu;

@@ -58,8 +58,9 @@ Instruktionerna finns i [README-filen i repots rot](../README.md#kom-igång-gör
 
 ### I början av lektionen
 1. Öppna PowerShell i repomappen: `cd C:\github-repos\learn-csharp-with-oskar`
-2. **Kolla om det finns något nytt** från läraren och hämta det i så fall.
-   Se [Nya övningar från läraren](../README.md#nya-övningar-från-läraren).
+2. **Har läraren lagt ut något nytt?** Kursappen visar då en blå ruta. Kör
+   `.\hamta-nytt.cmd`. Det sparar ditt arbete, hämtar det nya, löser eventuella
+   konflikter och pushar. Se [Nya övningar från läraren](../README.md#nya-övningar-från-läraren).
 3. Öppna solutionen: `start learn-csharp-with-oskar.sln`
 
 ### Under lektionen: jobba i små steg
@@ -83,7 +84,7 @@ Instruktionerna finns i [README-filen i repots rot](../README.md#kom-igång-gör
           │ ja
           ▼
    ┌──────────────┐
-   │ 5. Testa     │  Test → Run All Tests
+   │ 5. Testa     │  övningens tester: högerklicka på t.ex. Grunder.Tests → Run Tests
    └──────┬───────┘
           ▼
    ┌──────────────┐
