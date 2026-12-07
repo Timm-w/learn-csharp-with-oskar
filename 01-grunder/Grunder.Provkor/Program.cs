@@ -1,4 +1,4 @@
-﻿// =========================================================================
+// =========================================================================
 //  PROVKÖR – testa dina metoder med EGNA värden
 // =========================================================================
 //
@@ -12,28 +12,28 @@
 // =========================================================================
 
 using Grunder;
-
-Console.WriteLine("=== Provkör: Grunder ===");
-Console.WriteLine();
+//Console.WriteLine("=== Provkör: Grunder ===");
+//Console.WriteLine();
 
 // --- Del 1: Villkor ---------------------------------------------------------
-Prova("StorstAvTva(3, 8)", () => Ovningar.StorstAvTva(3, 8));
-Prova("ArJamnt(7)", () => Ovningar.ArJamnt(7));
-Prova("Betyg(85)", () => Ovningar.Betyg(85));
+Prova("StorstAvTva(38, 79)", () => Ovningar.StorstAvTva(38, 79));
+//Prova("StorstAvTva(3, 8)", () => Ovningar.StorstAvTva(3, 8));
+//Prova("ArJamnt(7)", () => Ovningar.ArJamnt(7));
+//Prova("Betyg(85)", () => Ovningar.Betyg(85));
 
 // --- Del 2: Loopar ----------------------------------------------------------
-Prova("SummaUppTill(4)", () => Ovningar.SummaUppTill(4));
-Prova("AntalJamnaUppTill(10)", () => Ovningar.AntalJamnaUppTill(10));
-Prova("Gangertabell(3)", () => Ovningar.Gangertabell(3));
+//Prova("SummaUppTill(4)", () => Ovningar.SummaUppTill(4));
+//Prova("AntalJamnaUppTill(10)", () => Ovningar.AntalJamnaUppTill(10));
+//Prova("Gangertabell(3)", () => Ovningar.Gangertabell(3));
 
 // --- Del 3: Arrayer ---------------------------------------------------------
-int[] mittaTal = { 4, 9, 2, 7 };          // ändra talen och se vad som händer!
+//int[] mittaTal = { 4, 9, 2, 7 };          // ändra talen och se vad som händer!
 
-Prova("Summa(mittaTal)", () => Ovningar.Summa(mittaTal));
-Prova("Storsta(mittaTal)", () => Ovningar.Storsta(mittaTal));
-Prova("AntalStorreAn(mittaTal, 5)", () => Ovningar.AntalStorreAn(mittaTal, 5));
-Prova("Medelvarde(mittaTal)", () => Ovningar.Medelvarde(mittaTal));
-Prova("Vand(mittaTal)", () => Ovningar.Vand(mittaTal));
+//Prova("Summa(mittaTal)", () => Ovningar.Summa(mittaTal));
+//Prova("Storsta(mittaTal)", () => Ovningar.Storsta(mittaTal));
+//Prova("AntalStorreAn(mittaTal, 5)", () => Ovningar.AntalStorreAn(mittaTal, 5));
+//Prova("Medelvarde(mittaTal)", () => Ovningar.Medelvarde(mittaTal));
+//Prova("Vand(mittaTal)", () => Ovningar.Vand(mittaTal));
 
 // --- Egna försök ------------------------------------------------------------
 // Du kan också anropa metoderna "som vanligt" och spara svaret i en variabel.
@@ -42,8 +42,8 @@ Prova("Vand(mittaTal)", () => Ovningar.Vand(mittaTal));
 // int resultat = Ovningar.SummaUppTill(100);
 // Console.WriteLine($"Summan av 1 till 100 är {resultat}");
 
-Console.WriteLine();
-Console.WriteLine("Klart!");
+//Console.WriteLine();
+//Console.WriteLine("Klart!");
 
 
 // =========================================================================

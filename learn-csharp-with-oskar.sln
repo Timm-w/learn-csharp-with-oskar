@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.9.12120.119 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01-grunder", "01-grunder", "{F5FC50FE-172B-4A9A-8BB0-8255F737B722}"
 EndProject
@@ -302,5 +302,8 @@ Global
 		{C94D1D9B-847E-4F0E-9978-3C3BA512C4EA} = {F8E5B0B0-5E10-1F4A-FE55-3334696F4B10}
 		{CE0F21EA-C547-45DF-A653-B3007309B676} = {177E1982-3F2B-A83E-67CE-6688C925C18F}
 		{0310559E-E92F-4710-B0E1-931E518A7992} = {177E1982-3F2B-A83E-67CE-6688C925C18F}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DAF90D8D-6C88-48BC-A398-4F2F94DA7BE6}
 	EndGlobalSection
 EndGlobal

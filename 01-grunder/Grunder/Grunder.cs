@@ -1,5 +1,6 @@
 namespace Grunder;
 
+
 /// <summary>
 /// Här skriver du din kod. Ändra bara i den här filen.
 ///
@@ -12,6 +13,7 @@ namespace Grunder;
 /// </summary>
 public static class Ovningar
 {
+    
     // =====================================================================
     // DEL 1: VILLKOR (if / else)
     // =====================================================================
@@ -27,6 +29,7 @@ public static class Ovningar
     {
         // Skriv din kod här
         int tal = a > b ? a : b;
+        tal = 100;
         return tal;
     }
 
@@ -160,6 +163,7 @@ public static class Ovningar
             tabell[i] = tal * i+1;
         }
         return tabell;
+        throw new NotImplementedException();
     }
 
     // =====================================================================
